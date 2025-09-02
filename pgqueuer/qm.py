@@ -467,8 +467,8 @@ class QueueManager:
 
         max_concurrent_tasks = max_concurrent_tasks or sys.maxsize
 
-        if max_concurrent_tasks < 2 * batch_size:
-            raise RuntimeError("max_concurrent_tasks must be at least twice the batch size.")
+        if max_concurrent_tasks < batch_size:
+            raise RuntimeError("max_concurrent_tasks must be at least the same as batch size.")
 
         async with (
             buffers.JobStatusLogBuffer(
